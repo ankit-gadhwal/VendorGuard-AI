@@ -1,4 +1,4 @@
-const rawUrl = import.meta.env.VITE_API_URL || '';
+const rawUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
 const API_BASE = rawUrl && !rawUrl.startsWith('http') ? `https://${rawUrl}` : rawUrl;
 
 async function request(path, options = {}) {
