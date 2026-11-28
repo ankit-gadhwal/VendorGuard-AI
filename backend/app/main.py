@@ -76,3 +76,12 @@ if FRONTEND_DIST.exists():
         if full_path and candidate.exists() and candidate.is_file():
             return FileResponse(candidate)
         return FileResponse(FRONTEND_DIST / "index.html")
+else:
+    @app.get("/")
+    def root_info():
+        return {
+            "service": settings.app_name,
+            "status": "ok",
+            "health": "/api/health",
+            "docs": "/docs",
+        }
